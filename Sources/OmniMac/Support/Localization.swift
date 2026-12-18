@@ -719,7 +719,13 @@ private let ukrainianTranslations: [String: String] = [
     "Equalizer": "Еквалайзер",
     "Dim below the minimum": "Зменшити яскравість нижче мінімуму",
     "Back to normal brightness": "Повернути звичайну яскравість",
-    "↑↓ or ⌘1–9 select · ↩ paste · ⌥P pin · ⌥⌫ delete": "↑↓ або ⌘1–9 вибрати · ↩ вставити · ⌥P закріпити · ⌥⌫ видалити"
+    "↑↓ or ⌘1–9 select · ↩ paste · ⌥P pin · ⌥⌫ delete": "↑↓ або ⌘1–9 вибрати · ↩ вставити · ⌥P закріпити · ⌥⌫ видалити",
+    "Tray and AirDrop": "Панель файлів і AirDrop",
+    "Calendar": "Календар",
+    "Sound and per-app volume": "Звук і гучність окремих застосунків",
+    "Add": "Додати",
+    "Open": "Відкрити",
+    "Play something in Music or Spotify\\nand control it from here.": "Увімкніть відтворення в Музиці або Spotify\\nі керуйте ним звідси."
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -731,6 +737,31 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("in ") && english.hasSuffix(" min") {
+        return english.replacingOccurrences(of: "in ", with: "через ").replacingOccurrences(of: " min", with: " хв")
+    }
+    if english.hasPrefix("in ") && english.hasSuffix(" h") {
+        return english.replacingOccurrences(of: "in ", with: "через ").replacingOccurrences(of: " h", with: " год")
+    }
+    if english.hasPrefix("Play in ") { return english.replacingOccurrences(of: "Play in ", with: "Відтворити в ") }
+    if english.hasPrefix("Above ") && english.hasSuffix("% for half a minute.") {
+        return english.replacingOccurrences(of: "Above ", with: "Понад ").replacingOccurrences(of: "% for half a minute.", with: "% протягом 30 секунд.")
+    }
+    if english.hasSuffix(" GB free. The app cleaner can help you get space back.") {
+        return english.replacingOccurrences(of: " GB free. The app cleaner can help you get space back.", with: " ГБ вільного місця. Очищення застосунків допоможе звільнити простір.")
+    }
+    if english.hasSuffix("% left.") && english.first?.isNumber == true {
+        return english.replacingOccurrences(of: " left.", with: "% залишилося.").replacingOccurrences(of: "%%", with: "%")
+    }
+    if english.hasPrefix("The battery is at ") && english.hasSuffix("%. Unplugging now helps it last longer.") {
+        return english.replacingOccurrences(of: "The battery is at ", with: "Заряд акумулятора ").replacingOccurrences(of: "%. Unplugging now helps it last longer.", with: "%. Якщо від'єднати живлення зараз, це допоможе продовжити термін служби акумулятора.")
+    }
+    if english.hasPrefix("It's at ") && english.hasSuffix(" °C while plugged in. Unplugging for a while helps it last longer.") {
+        return english.replacingOccurrences(of: "It's at ", with: "Температура становить ").replacingOccurrences(of: " °C while plugged in. Unplugging for a while helps it last longer.", with: " °C під час заряджання. Тимчасове від'єднання живлення допоможе продовжити термін служби акумулятора.")
+    }
+    if english.hasPrefix("On battery · ") && english.hasSuffix(" left") {
+        return english.replacingOccurrences(of: "On battery · ", with: "Від акумулятора · залишилося ").replacingOccurrences(of: " left", with: "")
+    }
     if english.hasPrefix("Active · ") && english.hasSuffix(" left") {
         return english.replacingOccurrences(of: "Active · ", with: "Активно · залишилося ").replacingOccurrences(of: " left", with: "")
     }
