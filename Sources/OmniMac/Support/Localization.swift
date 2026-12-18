@@ -727,7 +727,11 @@ private let ukrainianTranslations: [String: String] = [
     "Open": "Відкрити",
     "Mute or unmute the microphone": "Вимкнути або ввімкнути мікрофон",
     "Lock the keyboard for 30 seconds": "Заблокувати клавіатуру на 30 секунд",
-    "Screenshots (scrolling ones too), copy text from the screen, mute the microphone, lock the keyboard to clean it and hide desktop icons.": "Знімки екрана (зокрема з прокручуванням), копіювання тексту з екрана, вимкнення мікрофона, блокування клавіатури для очищення та приховування іконок робочого столу."
+    "Screenshots (scrolling ones too), copy text from the screen, mute the microphone, lock the keyboard to clean it and hide desktop icons.": "Знімки екрана (зокрема з прокручуванням), копіювання тексту з екрана, вимкнення мікрофона, блокування клавіатури для очищення та приховування іконок робочого столу.",
+    "Open the volume mixer": "Відкрити мікшер гучності",
+    "macOS hasn't granted permission to capture system audio (System Settings › Privacy › Screen & System Audio Recording)": "macOS не надала дозвіл на перехоплення системного аудіо (Системні параметри › Конфіденційність і безпека › Запис екрана й системного аудіо)",
+    "unsupported audio format": "непідтримуваний аудіоформат",
+    "OmniMac Mixer": "Мікшер OmniMac"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -739,6 +743,17 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("Process ") { return english.replacingOccurrences(of: "Process ", with: "Процес ") }
+    if english.hasPrefix("Per-app volume: ") { return english.replacingOccurrences(of: "Per-app volume: ", with: "Гучність окремого застосунку: ") }
+    if english.hasPrefix("couldn't capture the app's audio ") { return english.replacingOccurrences(of: "couldn't capture the app's audio ", with: "не вдалося перехопити звук застосунку ") }
+    if english.hasPrefix("couldn't create the mixer ") { return english.replacingOccurrences(of: "couldn't create the mixer ", with: "не вдалося створити мікшер ") }
+    if english.hasPrefix("couldn't start the mixer ") { return english.replacingOccurrences(of: "couldn't start the mixer ", with: "не вдалося запустити мікшер ") }
+    if english.hasPrefix("couldn't read the device ") { return english.replacingOccurrences(of: "couldn't read the device ", with: "не вдалося зчитати пристрій ") }
+    if english.hasPrefix("couldn't read the audio format ") { return english.replacingOccurrences(of: "couldn't read the audio format ", with: "не вдалося зчитати аудіоформат ") }
+    if english.hasPrefix("couldn't start the mixer ") { return english.replacingOccurrences(of: "couldn't start the mixer ", with: "не вдалося запустити мікшер ") }
+    if english.hasSuffix(" · ⌘-drag to move it") {
+        return english.replacingOccurrences(of: " · ⌘-drag to move it", with: " · перетягніть, утримуючи ⌘, щоб перемістити")
+    }
     if english.hasPrefix("Brightness −") { return english.replacingOccurrences(of: "Brightness −", with: "Яскравість −") }
     if english.hasPrefix("Text copied · ") && english.hasSuffix(" lines") {
         return english.replacingOccurrences(of: "Text copied · ", with: "Текст скопійовано · рядків: ").replacingOccurrences(of: " lines", with: "")
