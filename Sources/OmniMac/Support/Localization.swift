@@ -649,7 +649,31 @@ private let ukrainianTranslations: [String: String] = [
     "No tracked link to clean": "Немає посилання з параметрами відстеження для очищення",
     "Tracking removed from the link": "Параметри відстеження видалено з посилання",
     "Formatting removed, ready to paste": "Форматування видалено, можна вставляти",
-    " · text trimmed": " · текст скорочено"
+    " · text trimmed": " · текст скорочено",
+    "Below the notch": "Під вирізом",
+    "Beside the notch": "Поруч із вирізом",
+    "Open the clipboard history": "Відкрити історію буфера обміну",
+    "Clipboard history": "Історія буфера обміну",
+    "Saves what you copy (text, images and files) and pastes it whenever you want with ⇧⌘V.": "Зберігає скопійоване (текст, зображення та файли) і дає змогу вставити його будь-коли за допомогою ⇧⌘V.",
+    "Open the command bar": "Відкрити панель команд",
+    "⌥Space and type: any OmniMac feature and any app, without remembering shortcuts.": "Натисніть ⌥Space і введіть назву функції OmniMac або застосунку. Запам'ятовувати комбінації не потрібно.",
+    "Let the Mac sleep": "Дозволити Mac засинати",
+    "Keep the Mac awake": "Не давати Mac засинати",
+    "Unmute the microphone": "Увімкнути мікрофон",
+    "Lock the keyboard for 30 s": "Заблокувати клавіатуру на 30 с",
+    "Show desktop icons": "Показати іконки робочого столу",
+    "Strip tracking from the copied link": "Видалити параметри відстеження зі скопійованого посилання",
+    "Volume mixer": "Мікшер гучності",
+    "Switch speakers": "Перемкнути динаміки",
+    "Open the app": "Відкрити застосунок",
+    "Keeps your Mac awake, like Amphetamine. Indefinitely or with a timer.": "Не дає Mac засинати, як Amphetamine. Без обмеження часу або за таймером.",
+    "Continue": "Продовжити",
+    "Hide the icons you don't use every day and get the space back.": "Приховуйте іконки, якими не користуєтеся щодня, і звільняйте місце.",
+    "Show or hide the icons on the left": "Показати або приховати іконки ліворуч",
+    "Everything to the left of this line gets hidden": "Усе ліворуч від цієї лінії буде приховано",
+    "Hold ⌘ and drag icons to the left of the arrow to hide them": "Утримуйте ⌘ і перетягніть іконки ліворуч від стрілки, щоб приховати їх",
+    "Boundary: anything to the left gets hidden": "Межа: усе ліворуч буде приховано",
+    "Settings": "Параметри"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
