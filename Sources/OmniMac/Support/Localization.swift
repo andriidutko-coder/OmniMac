@@ -725,7 +725,6 @@ private let ukrainianTranslations: [String: String] = [
     "Sound and per-app volume": "Звук і гучність окремих застосунків",
     "Add": "Додати",
     "Open": "Відкрити",
-    "Play something in Music or Spotify\\nand control it from here.": "Увімкніть відтворення в Музиці або Spotify\\nі керуйте ним звідси.",
     "Mute or unmute the microphone": "Вимкнути або ввімкнути мікрофон",
     "Lock the keyboard for 30 seconds": "Заблокувати клавіатуру на 30 секунд",
     "Screenshots (scrolling ones too), copy text from the screen, mute the microphone, lock the keyboard to clean it and hide desktop icons.": "Знімки екрана (зокрема з прокручуванням), копіювання тексту з екрана, вимкнення мікрофона, блокування клавіатури для очищення та приховування іконок робочого столу."
@@ -978,7 +977,7 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("Saved to ⌃⌥"), english.contains(" · tap to apply, hold to free it") {
         return english.replacingOccurrences(of: "Saved to ", with: "Збережено для ").replacingOccurrences(of: " · tap to apply, hold to free it", with: " · натисніть, щоб застосувати, утримуйте, щоб звільнити")
     }
-    if english.hasPrefix("Couldn't open "), english.hasSuffix("") {
+    if english.hasPrefix("Couldn't open ") {
         return english.replacingOccurrences(of: "Couldn't open ", with: "Не вдалося відкрити ")
     }
     if english.hasPrefix("Hold ⌘Q to quit ") {
