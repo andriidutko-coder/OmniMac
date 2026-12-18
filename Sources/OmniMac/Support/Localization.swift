@@ -673,7 +673,14 @@ private let ukrainianTranslations: [String: String] = [
     "Everything to the left of this line gets hidden": "Усе ліворуч від цієї лінії буде приховано",
     "Hold ⌘ and drag icons to the left of the arrow to hide them": "Утримуйте ⌘ і перетягніть іконки ліворуч від стрілки, щоб приховати їх",
     "Boundary: anything to the left gets hidden": "Межа: усе ліворуч буде приховано",
-    "Settings": "Параметри"
+    "Settings": "Параметри",
+    "A different volume for every app, instant switching of speakers or microphone, balance and mute per device, and a shortcut to cycle the output.": "Окрема гучність для кожного застосунку, миттєве перемикання динаміків або мікрофона, баланс і вимкнення звуку для кожного пристрою, а також комбінація для перемикання аудіовиходу.",
+    "Mixer": "Мікшер",
+    "Undo the last layout": "Скасувати останнє розташування",
+    "No windows to save": "Немає вікон для збереження",
+    "No layout to undo": "Немає розташування для скасування",
+    "Undone · \\(count) windows back in place": "Скасовано · вікон повернуто на місце: \\(count)",
+    "⌃⌥\\(key) was already free": "⌃⌥\\(key) уже було вільним"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -725,6 +732,30 @@ private let ukrainianTranslations: [String: String] = [
     }
     if english.hasPrefix("Brightness −"), english.hasSuffix("%") {
         return english.replacingOccurrences(of: "Brightness −", with: "Яскравість −")
+    }
+    if english.hasPrefix("Layout “") && english.contains(" saved · ") {
+        return english.replacingOccurrences(of: "Layout “", with: "Розташування «").replacingOccurrences(of: "” saved · ", with: "» збережено · ").replacingOccurrences(of: " windows", with: " вікон")
+    }
+    if english.hasPrefix("“") && english.contains("” updated · ") {
+        return english.replacingOccurrences(of: "” updated · ", with: "» оновлено · ").replacingOccurrences(of: "“", with: "«").replacingOccurrences(of: " windows", with: " вікон")
+    }
+    if english.hasPrefix("Layout “") && english.hasSuffix(" deleted") {
+        return english.replacingOccurrences(of: "Layout “", with: "Розташування «").replacingOccurrences(of: "” deleted", with: "» видалено")
+    }
+    if english.hasPrefix("“") && english.contains("” freed · ") {
+        return english.replacingOccurrences(of: "“", with: "«").replacingOccurrences(of: "” freed · ", with: "» звільнено · ").replacingOccurrences(of: " stays in Settings without a shortcut", with: " залишається в Параметрах без комбінації")
+    }
+    if english.hasPrefix("“") && english.contains("”") && english.hasSuffix(" windows placed") {
+        return english.replacingOccurrences(of: "“", with: "«").replacingOccurrences(of: "”:", with: "»:").replacingOccurrences(of: " windows placed", with: " вікон розташовано")
+    }
+    if english.hasPrefix("Charging · full in ") {
+        return english.replacingOccurrences(of: "Charging · full in ", with: "Заряджається · до повного заряду ")
+    }
+    if english.hasPrefix("Output: ") {
+        return "Вихід: " + english.replacingOccurrences(of: "Output: ", with: "")
+    }
+    if english.hasPrefix("Input: ") {
+        return "Вхід: " + english.replacingOccurrences(of: "Input: ", with: "")
     }
     if english.hasPrefix("Layout ") {
         return english.replacingOccurrences(of: "Layout ", with: "Розташування ")
