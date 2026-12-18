@@ -731,7 +731,10 @@ private let ukrainianTranslations: [String: String] = [
     "Open the volume mixer": "Відкрити мікшер гучності",
     "macOS hasn't granted permission to capture system audio (System Settings › Privacy › Screen & System Audio Recording)": "macOS не надала дозвіл на перехоплення системного аудіо (Системні параметри › Конфіденційність і безпека › Запис екрана й системного аудіо)",
     "unsupported audio format": "непідтримуваний аудіоформат",
-    "OmniMac Mixer": "Мікшер OmniMac"
+    "OmniMac Mixer": "Мікшер OmniMac",
+    "The cache was already empty": "Кеш уже порожній",
+    "Cache cleaned · ": "Кеш очищено · ",
+    "Not cleaned yet.": "Ще не очищено."
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -743,6 +746,15 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("Downloaded artwork and update leftovers: ") {
+        return english.replacingOccurrences(of: "Downloaded artwork and update leftovers: ", with: "Завантажені обкладинки та залишки оновлень: ")
+    }
+    if english.hasPrefix("Last cleaned ") && english.hasSuffix(" freed.") {
+        return english.replacingOccurrences(of: "Last cleaned ", with: "Останнє очищення ").replacingOccurrences(of: " freed.", with: " звільнено.")
+    }
+    if english.hasPrefix("Cache cleaned · ") && english.hasSuffix(" freed") {
+        return english.replacingOccurrences(of: "Cache cleaned · ", with: "Кеш очищено · ").replacingOccurrences(of: " freed", with: " звільнено")
+    }
     if english.hasPrefix("Process ") { return english.replacingOccurrences(of: "Process ", with: "Процес ") }
     if english.hasPrefix("Per-app volume: ") { return english.replacingOccurrences(of: "Per-app volume: ", with: "Гучність окремого застосунку: ") }
     if english.hasPrefix("couldn't capture the app's audio ") { return english.replacingOccurrences(of: "couldn't capture the app's audio ", with: "не вдалося перехопити звук застосунку ") }
