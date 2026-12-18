@@ -151,31 +151,41 @@ struct ReleaseNotes: Equatable {
         let lower = text.lowercased()
         let table: [(String, String)] = [
             // Antes que «barra de menús»: reiniciar se hace desde ahí, pero es otra cosa.
+            ("перезапуск", "arrow.clockwise"),
             ("reiniciar", "arrow.clockwise"),
             ("relaunch", "arrow.clockwise"),
             // El HUD vive en el notch, pero su icono es el del volumen.
+            ("гучність і яскравість", "speaker.wave.2.fill"),
             ("volumen y brillo", "speaker.wave.2.fill"),
             ("volume and brightness", "speaker.wave.2.fill"),
+            ("виріз", "sparkles.rectangle.stack"),
             ("notch", "sparkles.rectangle.stack"),
             ("ecualizador", "slider.vertical.3"),
             ("equalizer", "slider.vertical.3"),
             ("equaliser", "slider.vertical.3"),
+            ("звук", "speaker.wave.3.fill"),
             ("sonido", "speaker.wave.3.fill"),
             ("sound", "speaker.wave.3.fill"),
             ("volumen", "speaker.wave.2.fill"),
+            ("рядок меню", "menubar.rectangle"),
             ("barra de menús", "menubar.rectangle"),
             ("menu bar", "menubar.rectangle"),
             // Antes que «portapapeles»: las capturas van al portapapeles, pero son capturas.
+            ("знімки екрана", "camera.viewfinder"),
+            ("скриншот", "camera.viewfinder"),
             ("captura", "camera.viewfinder"),
             ("screenshot", "camera.viewfinder"),
+            ("буфер обміну", "doc.on.clipboard"),
             ("portapapeles", "doc.on.clipboard"),
             ("clipboard", "doc.on.clipboard"),
+            ("вікна", "rectangle.split.2x1"),
             ("ventana", "rectangle.split.2x1"),
             ("window", "rectangle.split.2x1"),
             ("despierto", "cup.and.saucer.fill"),
             ("awake", "cup.and.saucer.fill"),
             ("temporizador", "timer"),
             ("timer", "timer"),
+            ("очищення", "trash"),
             ("limpiador", "trash"),
             ("cleaner", "trash"),
             ("caché", "internaldrive"),
@@ -184,8 +194,11 @@ struct ReleaseNotes: Equatable {
             // Antes que «rendimiento»: la batería vive en esa página, pero su icono es el suyo.
             ("avisos de batería", "bell.badge"),
             ("battery alerts", "bell.badge"),
+            ("акумулятор", "battery.75percent"),
+            ("батаре", "battery.75percent"),
             ("batería", "battery.75percent"),
             ("battery", "battery.75percent"),
+            ("продуктивність", "gauge.with.dots.needle.33percent"),
             ("rendimiento", "gauge.with.dots.needle.33percent"),
             ("performance", "gauge.with.dots.needle.33percent"),
             ("idioma", "globe"),
@@ -193,12 +206,15 @@ struct ReleaseNotes: Equatable {
             ("ajustes", "gearshape.fill"),
             ("settings", "gearshape.fill"),
             ("airpods", "airpods.gen3"),
+            ("календар", "calendar"),
             ("calendario", "calendar"),
             ("calendar", "calendar"),
+            ("температура", "thermometer.medium"),
             ("temperatura", "thermometer.medium"),
             ("temperature", "thermometer.medium"),
             ("buscador de comandos", "command"),
             ("command bar", "command"),
+            ("яскравість", "sun.min.fill"),
             ("brillo", "sun.min.fill"),
             ("brightness", "sun.min.fill"),
             ("aviso", "bell.badge"),
@@ -235,16 +251,17 @@ struct ReleaseNotes: Equatable {
     /// Nombre corto del asunto, para cuando la línea no trae «Zona: …».
     private static func area(for text: String) -> String {
         let lower = text.lowercased()
+        if lower.contains("виріз") { return L("Notch", "Notch") }
         if lower.contains("notch") { return "Notch" }
-        if lower.contains("sonido") || lower.contains("sound") { return L("Sonido", "Sound") }
-        if lower.contains("ventana") || lower.contains("window") { return L("Ventanas", "Windows") }
-        if lower.contains("barra de menús") || lower.contains("menu bar") { return L("Barra de menús", "Menu bar") }
-        if lower.contains("rendimiento") || lower.contains("performance") { return L("Rendimiento", "Performance") }
-        if lower.contains("captura de pantalla") || lower.contains("capturas de pantalla") || lower.contains("screenshot") {
+        if lower.contains("звук") || lower.contains("sonido") || lower.contains("sound") { return L("Sonido", "Sound") }
+        if lower.contains("вікна") || lower.contains("вікно") || lower.contains("ventana") || lower.contains("window") { return L("Ventanas", "Windows") }
+        if lower.contains("рядок меню") || lower.contains("barra de menús") || lower.contains("menu bar") { return L("Barra de menús", "Menu bar") }
+        if lower.contains("продуктивність") || lower.contains("rendimiento") || lower.contains("performance") { return L("Rendimiento", "Performance") }
+        if lower.contains("знімки екрана") || lower.contains("знімок екрана") || lower.contains("captura de pantalla") || lower.contains("capturas de pantalla") || lower.contains("screenshot") {
             return L("Capturas", "Screenshots")
         }
-        if lower.contains("portapapeles") || lower.contains("clipboard") { return L("Portapapeles", "Clipboard") }
-        if lower.contains("limpiador") || lower.contains("cleaner") { return L("Limpiador", "Cleaner") }
+        if lower.contains("буфер обміну") || lower.contains("portapapeles") || lower.contains("clipboard") { return L("Portapapeles", "Clipboard") }
+        if lower.contains("очищення") || lower.contains("limpiador") || lower.contains("cleaner") { return L("Limpiador", "Cleaner") }
         if lower.contains("ecualizador") || lower.contains("equaliser") || lower.contains("equalizer")
             || lower.contains("amplificación") || lower.contains("boost")
             || lower.contains("salida") || lower.contains("output") || lower.contains("mezclador")
@@ -253,7 +270,7 @@ struct ReleaseNotes: Equatable {
             || lower.contains("link") { return L("Portapapeles", "Clipboard") }
         if lower.contains("brillo") || lower.contains("brightness") { return L("Utilidades", "Tools") }
         if lower.contains("aviso") || lower.contains("alert") { return L("Avisos", "Alerts") }
-        if lower.contains("temperatura") || lower.contains("temperature") { return L("Temperatura", "Temperature") }
+        if lower.contains("температура") || lower.contains("temperatura") || lower.contains("temperature") { return L("Temperatura", "Temperature") }
         if lower.contains(".dmg") || lower.contains("descarga") || lower.contains("download") { return L("Descargas", "Downloads") }
         return L("Novedad", "New")
     }
