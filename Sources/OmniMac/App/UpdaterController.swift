@@ -30,7 +30,7 @@ final class UpdaterController: ObservableObject {
     }
 
     var lastCheckText: String {
-        UpdateCheckText.lastCheck(lastCheck, spanish: Localization.isSpanish)
+        UpdateCheckText.lastCheck(lastCheck, spanish: Localization.isSpanish, ukrainian: Localization.isUkrainian)
     }
 }
 
@@ -42,11 +42,16 @@ enum UpdateCheckText {
     /// formateador llevaba siempre `es_ES` y en inglés se leía «Last check: hace 2
     /// horas». El idioma se recibe por parámetro (en la app, el efectivo de la
     /// interfaz) para poder probar los dos sin depender del Mac donde corra la prueba.
-    static func lastCheck(_ date: Date?, now: Date = Date(), spanish: Bool) -> String {
-        guard let date else { return spanish ? "Aún no se ha comprobado" : "Not checked yet" }
+    static func lastCheck(_ date: Date?, now: Date = Date(), spanish: Bool, ukrainian: Bool = false) -> String {
+        guard let date else {
+            if ukrainian { return "Ще не перевірялося" }
+            return spanish ? "Aún no se ha comprobado" : "Not checked yet"
+        }
         let formatter = RelativeDateTimeFormatter()
-        formatter.locale = Locale(identifier: spanish ? "es_ES" : "en_US")
+        let locale = ukrainian ? "uk_UA" : (spanish ? "es_ES" : "en_US")
+        formatter.locale = Locale(identifier: locale)
         let when = formatter.localizedString(for: date, relativeTo: now)
+        if ukrainian { return "Остання перевірка: \(when)" }
         return spanish ? "Última comprobación: \(when)" : "Last check: \(when)"
     }
 }
