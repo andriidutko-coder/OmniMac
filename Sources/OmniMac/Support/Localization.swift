@@ -750,7 +750,8 @@ private let ukrainianTranslations: [String: String] = [
     "Back to the default shortcut": "Повернути комбінацію за замовчуванням",
     "Type it…": "Введіть комбінацію…",
     "None": "Немає",
-    "Another app already owns this shortcut, so OmniMac couldn't claim it. Give it a different one and it'll work.": "Цю комбінацію вже використовує інший застосунок, тому OmniMac не зміг її зайняти. Призначте іншу, і все працюватиме."
+    "Another app already owns this shortcut, so OmniMac couldn't claim it. Give it a different one and it'll work.": "Цю комбінацію вже використовує інший застосунок, тому OmniMac не зміг її зайняти. Призначте іншу, і все працюватиме.",
+    "Notch": "Виріз"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
