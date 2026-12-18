@@ -994,7 +994,7 @@ struct NotchPage: View {
 
     private func minutesStepper(_ value: Binding<Int>, range: ClosedRange<Int>) -> some View {
         Stepper(value: value, in: range) {
-            Text("\(value.wrappedValue) min")
+            Text(L("\(value.wrappedValue) min", "\(value.wrappedValue) min"))
                 .monospacedDigit()
                 .frame(width: 60, alignment: .trailing)
         }
