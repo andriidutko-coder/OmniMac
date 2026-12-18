@@ -1,0 +1,4 @@
+"NSAppleEventsUsageDescription" = "OmniMac потрібен дозвіл керувати Музикою/Spotify, щоб показувати відтворення та керувати ним із вирізу.";
+"NSAudioCaptureUsageDescription" = "OmniMac захоплює звук застосунків, для яких ви налаштували окрему гучність, і відтворює його на вибраному рівні.";
+"NSCalendarsUsageDescription" = "OmniMac показує сьогоднішні події у вкладці Календар динамічного вирізу.";
+"NSCalendarsFullAccessUsageDescription" = "OmniMac показує сьогоднішні події у вкладці Календар динамічного вирізу.";
