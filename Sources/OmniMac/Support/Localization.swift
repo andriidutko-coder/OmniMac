@@ -813,7 +813,7 @@ private let ukrainianTranslations: [String: String] = [
         return "У цій версії додано нових можливостей: \(count)."
     }
     if english.hasPrefix("Image · ") {
-        return english.replacingOccurrences(of: "Image · ", with: "Зображення · ").replacingOccurrences(of: " ", with: " ")
+        return english.replacingOccurrences(of: "Image · ", with: "Зображення · ")
     }
     if english.hasPrefix("· text trimmed") { return " · текст скорочено" }
     if english.hasSuffix(" · ⌃⌥0 undoes") { return " · ⌃⌥0 скасовує" }
@@ -929,10 +929,10 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasSuffix(" rated cycles") { return english.replacingOccurrences(of: " rated cycles", with: " циклів за паспортом") }
     if english.hasSuffix(" cycles") { return english.replacingOccurrences(of: " cycles", with: " циклів") }
     if english.hasSuffix(" W charger") { return english.replacingOccurrences(of: " W charger", with: " Вт зарядний пристрій") }
-    if english.hasSuffix(" efficiency · ") && english.contains(" performance") {
+    if english.contains(" efficiency · ") && english.hasSuffix(" performance") {
         return english.replacingOccurrences(of: " efficiency · ", with: " енергоефективних · ").replacingOccurrences(of: " performance", with: " продуктивних")
     }
-    if english.contains(" of ") && english.hasSuffix(" GB") && english.contains("%") == false {
+    if english.contains(" of ") && english.hasSuffix(" GB") {
         return english.replacingOccurrences(of: " of ", with: " із ")
     }
     if english.hasPrefix("Pressure: ") { return english.replacingOccurrences(of: "Pressure: ", with: "Тиск на пам'ять: ") }
@@ -945,7 +945,7 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("Move to Trash · ") { return english.replacingOccurrences(of: "Move to Trash · ", with: "Перемістити до Смітника · ") }
     if english.hasPrefix("Couldn't open ") { return english.replacingOccurrences(of: "Couldn't open ", with: "Не вдалося відкрити ") }
     if english.hasPrefix("Battery at ") && english.contains("%: keep awake will stop at ") {
-        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "%: keep awake will stop at ", with: "%: режим без сну вимкнеться за рівня ").replacingOccurrences(of: "%", with: "%")
+        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "%: keep awake will stop at ", with: "%: режим без сну вимкнеться за рівня ")
     }
     if english.hasPrefix("Battery at ") && english.contains("%. The session will stop at ") {
         return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "%. The session will stop at ", with: "%. Сеанс завершиться за рівня ").replacingOccurrences(of: ", and if your lid is closed your Mac will go to sleep. Connect the charger to keep going.", with: ", а якщо кришку закрито, Mac перейде в режим сну. Під'єднайте зарядний пристрій, щоб продовжити.")
@@ -986,14 +986,6 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("Show the icons") { return "Показати іконки" }
     if english.hasSuffix("s") && english.first?.isNumber == true && english.contains("s") {
         return english.replacingOccurrences(of: "s", with: " с")
-    }
-    if english.hasPrefix("The ") && english.contains(" fixes in this version.") {
-        let count = english.replacingOccurrences(of: "The ", with: "").replacingOccurrences(of: " fixes in this version.", with: "")
-        return "У цій версії виправлено помилок: \(count)."
-    }
-    if english.hasPrefix("The ") && english.contains(" new things in this version.") {
-        let count = english.replacingOccurrences(of: "The ", with: "").replacingOccurrences(of: " new things in this version.", with: "")
-        return "У цій версії додано нових можливостей: \(count)."
     }
     if english.hasSuffix(" s ago"), let value = english.split(separator: " ").first {
         return "\(value) с тому"
@@ -1056,9 +1048,6 @@ private let ukrainianTranslations: [String: String] = [
     }
     if english.hasPrefix("Saved to ⌃⌥"), english.contains(" · tap to apply, hold to free it") {
         return english.replacingOccurrences(of: "Saved to ", with: "Збережено для ").replacingOccurrences(of: " · tap to apply, hold to free it", with: " · натисніть, щоб застосувати, утримуйте, щоб звільнити")
-    }
-    if english.hasPrefix("Pomodoro ") && english.contains(" complete · ") && english.hasSuffix(" min break") {
-        return english.replacingOccurrences(of: "Pomodoro ", with: "Pomodoro ").replacingOccurrences(of: " complete · ", with: " завершено · перерва ").replacingOccurrences(of: " min break", with: " хв")
     }
     if english.hasPrefix("Switched to ") {
         return english.replacingOccurrences(of: "Switched to ", with: "Перемкнуто на ")
