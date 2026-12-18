@@ -183,7 +183,7 @@ final class CacheCleaner: ObservableObject {
         var parts = [L("Carátulas descargadas y restos de actualizaciones: \(Self.format(cacheSize)).", "Downloaded artwork and update leftovers: \(Self.format(cacheSize)).")]
         if let lastClean {
             let formatter = RelativeDateTimeFormatter()
-            formatter.locale = Locale(identifier: Localization.isSpanish ? "es_ES" : "en_US")
+            formatter.locale = Locale(identifier: Localization.isUkrainian ? "uk_UA" : (Localization.isSpanish ? "es_ES" : "en_US"))
             let when = formatter.localizedString(for: lastClean, relativeTo: Date())
             let freed = lastFreed.map { Self.format($0) } ?? "0 KB"
             parts.append(L("Última limpieza \(when): \(freed) liberados.", "Last cleaned \(when): \(freed) freed."))
