@@ -823,7 +823,6 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("couldn't start the mixer ") { return english.replacingOccurrences(of: "couldn't start the mixer ", with: "не вдалося запустити мікшер ") }
     if english.hasPrefix("couldn't read the device ") { return english.replacingOccurrences(of: "couldn't read the device ", with: "не вдалося зчитати пристрій ") }
     if english.hasPrefix("couldn't read the audio format ") { return english.replacingOccurrences(of: "couldn't read the audio format ", with: "не вдалося зчитати аудіоформат ") }
-    if english.hasPrefix("couldn't start the mixer ") { return english.replacingOccurrences(of: "couldn't start the mixer ", with: "не вдалося запустити мікшер ") }
     if english.hasSuffix(" · ⌘-drag to move it") {
         return english.replacingOccurrences(of: " · ⌘-drag to move it", with: " · перетягніть, утримуючи ⌘, щоб перемістити")
     }
@@ -964,27 +963,15 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("Couldn't change it: ") {
         return english.replacingOccurrences(of: "Couldn't change it: ", with: "Не вдалося змінити: ")
     }
-    if english.hasPrefix("Active · ") && english.hasSuffix(" left") {
-        return english.replacingOccurrences(of: "Active · ", with: "Активно · залишилося ").replacingOccurrences(of: " left", with: "")
-    }
     if english.hasPrefix("Stop if the battery drops below") {
         return "Зупинити, якщо заряд акумулятора впаде нижче…"
-    }
-    if english.hasPrefix("Move to Trash · ") {
-        return english.replacingOccurrences(of: "Move to Trash · ", with: "Перемістити до Смітника · ")
     }
     if english.hasPrefix("Move ") && english.contains(" items belonging to ") && english.hasSuffix(" to the Trash?") {
         return english.replacingOccurrences(of: "Move ", with: "Перемістити ").replacingOccurrences(of: " items belonging to ", with: " елементів застосунку ").replacingOccurrences(of: " to the Trash?", with: " до Смітника?")
     }
-    if english.hasPrefix("Nothing matches “") {
-        return english.replacingOccurrences(of: "Nothing matches “", with: "Нічого не знайдено за запитом «").replacingOccurrences(of: "”", with: "»")
-    }
     if english.hasPrefix("Show the icons") { return "Показати іконки" }
     if english.hasSuffix("s") && english.first?.isNumber == true && english.contains("s") {
         return english.replacingOccurrences(of: "s", with: " с")
-    }
-    if english.hasPrefix("Version ") && english.contains(" · ") {
-        return english.replacingOccurrences(of: "Version ", with: "Версія ")
     }
     if english.hasPrefix("The ") && english.contains(" fixes in this version.") {
         let count = english.replacingOccurrences(of: "The ", with: "").replacingOccurrences(of: " fixes in this version.", with: "")
@@ -1050,56 +1037,20 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("“") && english.contains("”") && english.hasSuffix(" windows placed") {
         return english.replacingOccurrences(of: "“", with: "«").replacingOccurrences(of: "”:", with: "»:").replacingOccurrences(of: " windows placed", with: " вікон розташовано")
     }
-    if english.hasPrefix("Charging · full in ") {
-        return english.replacingOccurrences(of: "Charging · full in ", with: "Заряджається · до повного заряду ")
-    }
-    if english.hasPrefix("Output: ") {
-        return "Вихід: " + english.replacingOccurrences(of: "Output: ", with: "")
-    }
-    if english.hasPrefix("Input: ") {
-        return "Вхід: " + english.replacingOccurrences(of: "Input: ", with: "")
-    }
     if english.hasPrefix("Layout ") {
         return english.replacingOccurrences(of: "Layout ", with: "Розташування ")
     }
     if english.hasPrefix("Saved to ⌃⌥"), english.contains(" · tap to apply, hold to free it") {
         return english.replacingOccurrences(of: "Saved to ", with: "Збережено для ").replacingOccurrences(of: " · tap to apply, hold to free it", with: " · натисніть, щоб застосувати, утримуйте, щоб звільнити")
     }
-    if english.hasPrefix("Couldn't open ") {
-        return english.replacingOccurrences(of: "Couldn't open ", with: "Не вдалося відкрити ")
-    }
-    if english.hasPrefix("Hold ⌘Q to quit ") {
-        return english.replacingOccurrences(of: "Hold ⌘Q to quit ", with: "Утримуйте ⌘Q, щоб закрити ")
-    }
-    if english.hasPrefix("The ") && english.contains(" min timer has finished.") {
-        return english.replacingOccurrences(of: "The ", with: "Таймер на ").replacingOccurrences(of: " min timer has finished.", with: " хв завершився.")
-    }
     if english.hasPrefix("Pomodoro ") && english.contains(" complete · ") && english.hasSuffix(" min break") {
         return english.replacingOccurrences(of: "Pomodoro ", with: "Pomodoro ").replacingOccurrences(of: " complete · ", with: " завершено · перерва ").replacingOccurrences(of: " min break", with: " хв")
-    }
-    if english.hasPrefix("Pomodoro ") && english.hasSuffix(" starts.") {
-        return english.replacingOccurrences(of: " starts.", with: " починається.")
-    }
-    if english.hasPrefix("Break over · pomodoro ") {
-        return english.replacingOccurrences(of: "Break over · pomodoro ", with: "Перерву завершено · Pomodoro ")
-    }
-    if english.hasPrefix("Process ") {
-        return english.replacingOccurrences(of: "Process ", with: "Процес ")
-    }
-    if english.hasPrefix("Per-app volume: ") {
-        return english.replacingOccurrences(of: "Per-app volume: ", with: "Гучність окремого застосунку: ")
     }
     if english.hasPrefix("Switched to ") {
         return english.replacingOccurrences(of: "Switched to ", with: "Перемкнуто на ")
     }
     if english.hasPrefix("No window matches ") {
         return english.replacingOccurrences(of: "No window matches ", with: "Не знайдено вікон за запитом ")
-    }
-    if english.hasPrefix("Move to Trash · ") {
-        return english.replacingOccurrences(of: "Move to Trash · ", with: "Перемістити до Смітника · ")
-    }
-    if english.hasPrefix("Move ") && english.contains(" items belonging to ") && english.hasSuffix(" to the Trash?") {
-        return english.replacingOccurrences(of: "Move ", with: "Перемістити ").replacingOccurrences(of: " items belonging to ", with: " елементів застосунку ").replacingOccurrences(of: " to the Trash?", with: " до Смітника?")
     }
     if english.hasPrefix("Couldn't copy the app: ") {
         return english.replacingOccurrences(of: "Couldn't copy the app: ", with: "Не вдалося скопіювати застосунок: ")
@@ -1131,29 +1082,11 @@ private let ukrainianTranslations: [String: String] = [
     if english.hasPrefix("Couldn't read the device ") || english.hasPrefix("couldn't read the device ") {
         return english.replacingOccurrences(of: "couldn't read the device ", with: "не вдалося зчитати пристрій ").replacingOccurrences(of: "Couldn't read the device ", with: "Не вдалося зчитати пристрій ")
     }
-    if english.hasPrefix("couldn't read the audio format ") {
-        return english.replacingOccurrences(of: "couldn't read the audio format ", with: "не вдалося зчитати аудіоформат ")
-    }
-    if english.hasPrefix("couldn't start the mixer ") {
-        return english.replacingOccurrences(of: "couldn't start the mixer ", with: "не вдалося запустити мікшер ")
-    }
-    if english.hasPrefix("couldn't create the mixer ") {
-        return english.replacingOccurrences(of: "couldn't create the mixer ", with: "не вдалося створити мікшер ")
-    }
-    if english.hasPrefix("couldn't capture the app's audio ") {
-        return english.replacingOccurrences(of: "couldn't capture the app's audio ", with: "не вдалося перехопити звук застосунку ")
-    }
     if english.hasPrefix("Active · "), english.hasSuffix(" left") {
         let remaining = english
             .replacingOccurrences(of: "Active · ", with: "")
             .replacingOccurrences(of: " left", with: "")
         return "Активно · залишилося \(remaining)"
-    }
-    if english.hasPrefix("Output: ") {
-        return "Вихід: " + english.replacingOccurrences(of: "Output: ", with: "")
-    }
-    if english.hasPrefix("Input: ") {
-        return "Вхід: " + english.replacingOccurrences(of: "Input: ", with: "")
     }
     return english
 }
