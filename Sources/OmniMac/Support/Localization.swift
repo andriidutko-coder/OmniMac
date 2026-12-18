@@ -761,6 +761,13 @@ private let ukrainianTranslations: [String: String] = [
 
     if let translated = ukrainianTranslations[english] { return translated }
 
+    if english.hasPrefix("Version "), english.hasSuffix(" · free and open source") {
+        let version = english
+            .replacingOccurrences(of: "Version ", with: "")
+            .replacingOccurrences(of: " · free and open source", with: "")
+        return "Версія \(version) · безкоштовний застосунок із відкритим кодом"
+    }
+
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
     if english.hasSuffix(" Hz · double-click to reset") {
@@ -779,7 +786,7 @@ private let ukrainianTranslations: [String: String] = [
         return english.replacingOccurrences(of: " items in the history", with: " елементів в історії")
     }
     if english.hasPrefix("macOS won't let any app touch Containers folders") {
-        return "macOS не дозволяє жодному застосунку змінювати теки Containers, навіть із повним доступом до диска. Видалити їх може лише Finder. Ці елементи залишено без змін."
+        return english.replacingOccurrences(of: "macOS won't let any app touch Containers folders, not even with Full Disk Access: only Finder can remove them. These ", with: "macOS не дозволяє жодному застосунку змінювати теки Containers, навіть із повним доступом до диска: видалити їх може лише Finder. Не змінено: ").replacingOccurrences(of: " stayed put.", with: " залишено без змін.")
     }
     if english.contains(" efficiency · ") && english.hasSuffix(" performance") {
         return english.replacingOccurrences(of: " efficiency · ", with: " енергоефективних · ").replacingOccurrences(of: " performance", with: " продуктивних")
@@ -1135,12 +1142,6 @@ private let ukrainianTranslations: [String: String] = [
     }
     if english.hasPrefix("couldn't capture the app's audio ") {
         return english.replacingOccurrences(of: "couldn't capture the app's audio ", with: "не вдалося перехопити звук застосунку ")
-    }
-    if english.hasPrefix("Version "), english.hasSuffix(" · free and open source") {
-        let version = english
-            .replacingOccurrences(of: "Version ", with: "")
-            .replacingOccurrences(of: " · free and open source", with: "")
-        return "Версія \(version) · безкоштовний застосунок із відкритим кодом"
     }
     if english.hasPrefix("Active · "), english.hasSuffix(" left") {
         let remaining = english
