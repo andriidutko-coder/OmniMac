@@ -33,6 +33,7 @@ cp -R Resources/es.lproj Resources/en.lproj Resources/uk.lproj "$APP/Contents/Re
 # Las novedades que enseña la ventana «Novedades» tras actualizar salen de aquí.
 cp CHANGELOG.md "$APP/Contents/Resources/CHANGELOG.md"
 cp CHANGELOG.en.md "$APP/Contents/Resources/CHANGELOG.en.md"
+cp CHANGELOG.uk.md "$APP/Contents/Resources/CHANGELOG.uk.md"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
 # Sparkle (actualizaciones automáticas): el framework va dentro del .app y el
