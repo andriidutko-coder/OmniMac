@@ -734,7 +734,11 @@ private let ukrainianTranslations: [String: String] = [
     "OmniMac Mixer": "Мікшер OmniMac",
     "The cache was already empty": "Кеш уже порожній",
     "Cache cleaned · ": "Кеш очищено · ",
-    "Not cleaned yet.": "Ще не очищено."
+    "Not cleaned yet.": "Ще не очищено.",
+    "The module is off.": "Модуль вимкнено.",
+    "Menu bar icons": "Іконки рядка меню",
+    "Each module can have its own icon, with its actions one click away. Careful not to fill the bar: on a Mac with a notch, the extra icons end up underneath it.": "Кожен модуль може мати власну іконку зі швидким доступом до його дій. Не заповнюйте весь рядок: на Mac із вирізом додаткові іконки можуть опинитися під ним.",
+    "Keep awake for 1 hour": "Не давати Mac засинати протягом 1 години"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
