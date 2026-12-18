@@ -660,6 +660,132 @@ private let ukrainianTranslations: [String: String] = [
     if let translated = ukrainianTranslations[english] { return translated }
 
     // Preserve runtime values in the few frequently used interpolated labels.
+    // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasSuffix(" s ago"), let value = english.split(separator: " ").first {
+        return "\(value) с тому"
+    }
+    if english.hasSuffix(" min ago"), let value = english.split(separator: " ").first {
+        return "\(value) хв тому"
+    }
+    if english.hasSuffix(" h ago"), let value = english.split(separator: " ").first {
+        return "\(value) год тому"
+    }
+    if english.hasSuffix(" days ago"), let value = english.split(separator: " ").first {
+        return "\(value) дн. тому"
+    }
+    if english.hasPrefix("Opening AirDrop with "), english.hasSuffix(" files…") {
+        let count = english.replacingOccurrences(of: "Opening AirDrop with ", with: "").replacingOccurrences(of: " files…", with: "")
+        return "Відкриття AirDrop із файлами: \(count)…"
+    }
+    if english.hasSuffix(" files sent by AirDrop") {
+        let count = english.replacingOccurrences(of: " files sent by AirDrop", with: "")
+        return "Надіслано через AirDrop файлів: \(count)"
+    }
+    if english.hasPrefix("Battery at "), english.hasSuffix("% · charging") {
+        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "% · charging", with: "% · заряджається")
+    }
+    if english.hasPrefix("Battery at "), english.hasSuffix("% · plugged in") {
+        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "% · plugged in", with: "% · під'єднано до живлення")
+    }
+    if english.hasPrefix("Battery at "), english.hasSuffix("%") {
+        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ")
+    }
+    if english.hasPrefix("Charging · full in ") {
+        return english.replacingOccurrences(of: "Charging · full in ", with: "Заряджається · до повного заряду ")
+    }
+    if english.hasPrefix("On battery · "), english.hasSuffix(" left") {
+        return english.replacingOccurrences(of: "On battery · ", with: "Від акумулятора · залишилося ").replacingOccurrences(of: " left", with: "")
+    }
+    if english.hasPrefix("full in ") {
+        return english.replacingOccurrences(of: "full in ", with: "до повного заряду за ")
+    }
+    if english.hasPrefix("Brightness −"), english.hasSuffix("%") {
+        return english.replacingOccurrences(of: "Brightness −", with: "Яскравість −")
+    }
+    if english.hasPrefix("Layout ") {
+        return english.replacingOccurrences(of: "Layout ", with: "Розташування ")
+    }
+    if english.hasPrefix("Saved to ⌃⌥"), english.contains(" · tap to apply, hold to free it") {
+        return english.replacingOccurrences(of: "Saved to ", with: "Збережено для ").replacingOccurrences(of: " · tap to apply, hold to free it", with: " · натисніть, щоб застосувати, утримуйте, щоб звільнити")
+    }
+    if english.hasPrefix("Couldn't open "), english.hasSuffix("") {
+        return english.replacingOccurrences(of: "Couldn't open ", with: "Не вдалося відкрити ")
+    }
+    if english.hasPrefix("Hold ⌘Q to quit ") {
+        return english.replacingOccurrences(of: "Hold ⌘Q to quit ", with: "Утримуйте ⌘Q, щоб закрити ")
+    }
+    if english.hasPrefix("The ") && english.contains(" min timer has finished.") {
+        return english.replacingOccurrences(of: "The ", with: "Таймер на ").replacingOccurrences(of: " min timer has finished.", with: " хв завершився.")
+    }
+    if english.hasPrefix("Pomodoro ") && english.contains(" complete · ") && english.hasSuffix(" min break") {
+        return english.replacingOccurrences(of: "Pomodoro ", with: "Pomodoro ").replacingOccurrences(of: " complete · ", with: " завершено · перерва ").replacingOccurrences(of: " min break", with: " хв")
+    }
+    if english.hasPrefix("Pomodoro ") && english.hasSuffix(" starts.") {
+        return english.replacingOccurrences(of: " starts.", with: " починається.")
+    }
+    if english.hasPrefix("Break over · pomodoro ") {
+        return english.replacingOccurrences(of: "Break over · pomodoro ", with: "Перерву завершено · Pomodoro ")
+    }
+    if english.hasPrefix("Process ") {
+        return english.replacingOccurrences(of: "Process ", with: "Процес ")
+    }
+    if english.hasPrefix("Per-app volume: ") {
+        return english.replacingOccurrences(of: "Per-app volume: ", with: "Гучність окремого застосунку: ")
+    }
+    if english.hasPrefix("Switched to ") {
+        return english.replacingOccurrences(of: "Switched to ", with: "Перемкнуто на ")
+    }
+    if english.hasPrefix("No window matches ") {
+        return english.replacingOccurrences(of: "No window matches ", with: "Не знайдено вікон за запитом ")
+    }
+    if english.hasPrefix("Move to Trash · ") {
+        return english.replacingOccurrences(of: "Move to Trash · ", with: "Перемістити до Смітника · ")
+    }
+    if english.hasPrefix("Move ") && english.contains(" items belonging to ") && english.hasSuffix(" to the Trash?") {
+        return english.replacingOccurrences(of: "Move ", with: "Перемістити ").replacingOccurrences(of: " items belonging to ", with: " елементів застосунку ").replacingOccurrences(of: " to the Trash?", with: " до Смітника?")
+    }
+    if english.hasPrefix("Couldn't copy the app: ") {
+        return english.replacingOccurrences(of: "Couldn't copy the app: ", with: "Не вдалося скопіювати застосунок: ")
+    }
+    if english.hasPrefix("Couldn't put the app in place: ") {
+        return english.replacingOccurrences(of: "Couldn't put the app in place: ", with: "Не вдалося розмістити застосунок: ")
+    }
+    if english.hasPrefix("The app is no longer the one that was checked") {
+        return "Застосунок більше не відповідає перевіреному: нічого не встановлено."
+    }
+    if english.hasPrefix("What the image holds isn't a real app") {
+        return "Образ містить не справжній застосунок (а посилання): нічого не встановлено."
+    }
+    if english.hasPrefix("Couldn't keep the “downloaded from the Internet” mark") {
+        return "Не вдалося зберегти позначку «завантажено з Інтернету»: нічого не встановлено."
+    }
+    if english.hasPrefix("The image changed after it was checked") {
+        return "Образ змінився після перевірки: нічого не встановлено."
+    }
+    if english.hasPrefix("Couldn't read the whole app on the image") {
+        return "Не вдалося прочитати весь застосунок в образі: відкриваємо його."
+    }
+    if english.hasPrefix("This image doesn't hold a single app") {
+        return "В образі немає одного окремого застосунку: відкриваємо його."
+    }
+    if english.hasPrefix("Couldn't authorize") {
+        return "Не вдалося авторизуватися."
+    }
+    if english.hasPrefix("Couldn't read the device ") || english.hasPrefix("couldn't read the device ") {
+        return english.replacingOccurrences(of: "couldn't read the device ", with: "не вдалося зчитати пристрій ").replacingOccurrences(of: "Couldn't read the device ", with: "Не вдалося зчитати пристрій ")
+    }
+    if english.hasPrefix("couldn't read the audio format ") {
+        return english.replacingOccurrences(of: "couldn't read the audio format ", with: "не вдалося зчитати аудіоформат ")
+    }
+    if english.hasPrefix("couldn't start the mixer ") {
+        return english.replacingOccurrences(of: "couldn't start the mixer ", with: "не вдалося запустити мікшер ")
+    }
+    if english.hasPrefix("couldn't create the mixer ") {
+        return english.replacingOccurrences(of: "couldn't create the mixer ", with: "не вдалося створити мікшер ")
+    }
+    if english.hasPrefix("couldn't capture the app's audio ") {
+        return english.replacingOccurrences(of: "couldn't capture the app's audio ", with: "не вдалося перехопити звук застосунку ")
+    }
     if english.hasPrefix("Version "), english.hasSuffix(" · free and open source") {
         let version = english
             .replacingOccurrences(of: "Version ", with: "")
