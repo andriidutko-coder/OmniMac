@@ -738,7 +738,19 @@ private let ukrainianTranslations: [String: String] = [
     "The module is off.": "Модуль вимкнено.",
     "Menu bar icons": "Іконки рядка меню",
     "Each module can have its own icon, with its actions one click away. Careful not to fill the bar: on a Mac with a notch, the extra icons end up underneath it.": "Кожен модуль може мати власну іконку зі швидким доступом до його дій. Не заповнюйте весь рядок: на Mac із вирізом додаткові іконки можуть опинитися під ним.",
-    "Keep awake for 1 hour": "Не давати Mac засинати протягом 1 години"
+    "Keep awake for 1 hour": "Не давати Mac засинати протягом 1 години",
+    "Custom": "Власний",
+    "Reset": "Скинути",
+    "Pick the output by priority": "Виберіть пріоритет аудіовиходів",
+    "When a device connects or disconnects, the first available one on your list is selected. When you switch outputs by hand, nothing is touched.": "Коли пристрій під'єднується або від'єднується, вибирається перший доступний у вашому списку. Під час ручного перемикання аудіовиходів порядок не змінюється.",
+    "Output priority": "Пріоритет аудіовиходів",
+    "Drag to reorder, or right-click › Move up / Move down. Disconnected ones are remembered too.": "Перетягніть, щоб змінити порядок, або клацніть правою кнопкою миші › Перемістити вгору / Перемістити вниз. Від'єднані пристрої також запам'ятовуються.",
+    "disconnected": "від'єднано",
+    "Click it and type the shortcut you want. ⎋ cancels, ⌫ leaves it with none.": "Натисніть поле та введіть потрібну комбінацію. ⎋ скасовує, ⌫ очищує поле.",
+    "Back to the default shortcut": "Повернути комбінацію за замовчуванням",
+    "Type it…": "Введіть комбінацію…",
+    "None": "Немає",
+    "Another app already owns this shortcut, so OmniMac couldn't claim it. Give it a different one and it'll work.": "Цю комбінацію вже використовує інший застосунок, тому OmniMac не зміг її зайняти. Призначте іншу, і все працюватиме."
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -750,6 +762,12 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasSuffix(" Hz · double-click to reset") {
+        return english.replacingOccurrences(of: " Hz · double-click to reset", with: " Гц · двічі клацніть, щоб скинути")
+    }
+    if english.hasPrefix("Clashes with “") && english.contains("”, inside OmniMac.") {
+        return english.replacingOccurrences(of: "Clashes with “", with: "Конфліктує з «").replacingOccurrences(of: "”, inside OmniMac.", with: "» у межах OmniMac. Призначте одній із комбінацій іншу.")
+    }
     if english.hasSuffix(" min"), english.first?.isNumber == true {
         return english.replacingOccurrences(of: " min", with: " хв")
     }
