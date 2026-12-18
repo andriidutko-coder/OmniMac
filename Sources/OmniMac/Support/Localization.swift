@@ -725,7 +725,10 @@ private let ukrainianTranslations: [String: String] = [
     "Sound and per-app volume": "Звук і гучність окремих застосунків",
     "Add": "Додати",
     "Open": "Відкрити",
-    "Play something in Music or Spotify\\nand control it from here.": "Увімкніть відтворення в Музиці або Spotify\\nі керуйте ним звідси."
+    "Play something in Music or Spotify\\nand control it from here.": "Увімкніть відтворення в Музиці або Spotify\\nі керуйте ним звідси.",
+    "Mute or unmute the microphone": "Вимкнути або ввімкнути мікрофон",
+    "Lock the keyboard for 30 seconds": "Заблокувати клавіатуру на 30 секунд",
+    "Screenshots (scrolling ones too), copy text from the screen, mute the microphone, lock the keyboard to clean it and hide desktop icons.": "Знімки екрана (зокрема з прокручуванням), копіювання тексту з екрана, вимкнення мікрофона, блокування клавіатури для очищення та приховування іконок робочого столу."
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -737,6 +740,35 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("Brightness −") { return english.replacingOccurrences(of: "Brightness −", with: "Яскравість −") }
+    if english.hasPrefix("Text copied · ") && english.hasSuffix(" lines") {
+        return english.replacingOccurrences(of: "Text copied · ", with: "Текст скопійовано · рядків: ").replacingOccurrences(of: " lines", with: "")
+    }
+    if english.hasPrefix("Screenshot copied, ") { return english.replacingOccurrences(of: "Screenshot copied, ", with: "Знімок екрана скопійовано, ") }
+    if english.hasPrefix("Screenshot copied · ") && english.hasSuffix(" px") {
+        return english.replacingOccurrences(of: "Screenshot copied · ", with: "Знімок екрана скопійовано · ").replacingOccurrences(of: " px", with: " пікс.")
+    }
+    if english.hasSuffix(" px · Esc cancels") {
+        return english.replacingOccurrences(of: " px · Esc cancels", with: " пікс. · Esc скасовує")
+    }
+    if english.contains(" copied · rgb(") {
+        return english.replacingOccurrences(of: " copied · rgb(", with: " скопійовано · rgb(")
+    }
+    if english.hasPrefix("Hold ⌘Q to quit ") {
+        return english.replacingOccurrences(of: "Hold ⌘Q to quit ", with: "Утримуйте ⌘Q, щоб закрити ")
+    }
+    if english.hasPrefix("⌃⌥") && english.hasSuffix(" was already free") {
+        return english.replacingOccurrences(of: " was already free", with: " уже було вільним")
+    }
+    if english.hasPrefix("⌃⌥") && english.contains(" freed · ") {
+        return english.replacingOccurrences(of: " freed · ", with: " звільнено · ").replacingOccurrences(of: " stays in Settings without a shortcut", with: " залишається в Параметрах без комбінації")
+    }
+    if english.hasPrefix("Undone · ") && english.hasSuffix(" windows back in place") {
+        return english.replacingOccurrences(of: "Undone · ", with: "Скасовано · ").replacingOccurrences(of: " windows back in place", with: " вікон повернуто на місце")
+    }
+    if english.hasPrefix("Saved to ⌃⌥") {
+        return english.replacingOccurrences(of: "Saved to ", with: "Збережено для ").replacingOccurrences(of: " · tap to apply, hold to free it", with: " · натисніть, щоб застосувати, утримуйте, щоб звільнити")
+    }
     if english.hasPrefix("in ") && english.hasSuffix(" min") {
         return english.replacingOccurrences(of: "in ", with: "через ").replacingOccurrences(of: " min", with: " хв")
     }
