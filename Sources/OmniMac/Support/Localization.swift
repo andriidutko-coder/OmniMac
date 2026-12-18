@@ -751,7 +751,8 @@ private let ukrainianTranslations: [String: String] = [
     "Type it…": "Введіть комбінацію…",
     "None": "Немає",
     "Another app already owns this shortcut, so OmniMac couldn't claim it. Give it a different one and it'll work.": "Цю комбінацію вже використовує інший застосунок, тому OmniMac не зміг її зайняти. Призначте іншу, і все працюватиме.",
-    "Notch": "Виріз"
+    "Notch": "Виріз",
+    "The .dmg is in the Trash.": "Файл .dmg переміщено до Смітника."
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -770,6 +771,15 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("Install ") && english.hasSuffix("?") {
+        return english.replacingOccurrences(of: "Install ", with: "Установити ")
+    }
+    if english.hasSuffix(" installed") {
+        return english.replacingOccurrences(of: " installed", with: " встановлено")
+    }
+    if english.hasSuffix(" is running: quit it and open the .dmg again. Nothing was changed.") {
+        return english.replacingOccurrences(of: " is running: quit it and open the .dmg again. Nothing was changed.", with: " зараз запущено: закрийте його та знову відкрийте .dmg. Змін не внесено.")
+    }
     if english.hasSuffix(" Hz · double-click to reset") {
         return english.replacingOccurrences(of: " Hz · double-click to reset", with: " Гц · двічі клацніть, щоб скинути")
     }
