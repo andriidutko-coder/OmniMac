@@ -746,6 +746,37 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasSuffix(" min"), english.first?.isNumber == true {
+        return english.replacingOccurrences(of: " min", with: " хв")
+    }
+    if english.hasPrefix("Once a day. ") {
+        return english.replacingOccurrences(of: "Once a day. ", with: "Раз на день. ")
+    }
+    if english.hasSuffix(" items in the history") {
+        return english.replacingOccurrences(of: " items in the history", with: " елементів в історії")
+    }
+    if english.hasPrefix("macOS won't let any app touch Containers folders") {
+        return "macOS не дозволяє жодному застосунку змінювати теки Containers, навіть із повним доступом до диска. Видалити їх може лише Finder. Ці елементи залишено без змін."
+    }
+    if english.contains(" efficiency · ") && english.hasSuffix(" performance") {
+        return english.replacingOccurrences(of: " efficiency · ", with: " енергоефективних · ").replacingOccurrences(of: " performance", with: " продуктивних")
+    }
+    if english.hasSuffix(" mAh when new") {
+        return english.replacingOccurrences(of: " of ", with: " із ").replacingOccurrences(of: " mAh when new", with: " мА·год у новому стані")
+    }
+    if english.hasSuffix(" fixes in this version.") {
+        let count = english.replacingOccurrences(of: " fixes in this version.", with: "")
+        return "У цій версії виправлено помилок: \(count)."
+    }
+    if english.hasSuffix(" new things in this version.") {
+        let count = english.replacingOccurrences(of: " new things in this version.", with: "")
+        return "У цій версії додано нових можливостей: \(count)."
+    }
+    if english.hasPrefix("Image · ") {
+        return english.replacingOccurrences(of: "Image · ", with: "Зображення · ").replacingOccurrences(of: " ", with: " ")
+    }
+    if english.hasPrefix("· text trimmed") { return " · текст скорочено" }
+    if english.hasSuffix(" · ⌃⌥0 undoes") { return " · ⌃⌥0 скасовує" }
     if english.hasPrefix("Downloaded artwork and update leftovers: ") {
         return english.replacingOccurrences(of: "Downloaded artwork and update leftovers: ", with: "Завантажені обкладинки та залишки оновлень: ")
     }
