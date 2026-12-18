@@ -680,7 +680,43 @@ private let ukrainianTranslations: [String: String] = [
     "No windows to save": "Немає вікон для збереження",
     "No layout to undo": "Немає розташування для скасування",
     "Undone · \\(count) windows back in place": "Скасовано · вікон повернуто на місце: \\(count)",
-    "⌃⌥\\(key) was already free": "⌃⌥\\(key) уже було вільним"
+    "⌃⌥\\(key) was already free": "⌃⌥\\(key) уже було вільним",
+    "Is OmniMac helping you?": "OmniMac вам допомагає?",
+    "Sneak peek on track change": "Короткий показ під час зміни композиції",
+    "Volume and brightness in the notch": "Гучність і яскравість у вирізі",
+    "Volume and brightness": "Гучність і яскравість",
+    "Timer and Pomodoro": "Таймер і Pomodoro",
+    "Headphones": "Навушники",
+    "Save the history to disk": "Зберігати історію на диску",
+    "Pause the history": "Призупинити історію",
+    "Paste as plain text": "Вставляти як звичайний текст",
+    "Strip tracking from links when you copy them": "Видаляти параметри відстеження з копійованих посилань",
+    "Clear history": "Очистити історію",
+    "Ignore password managers": "Ігнорувати менеджери паролів",
+    "Add app…": "Додати застосунок…",
+    "Mute": "Вимкнути звук",
+    "⌘Q held": "⌘Q утримується",
+    "OmniMac (keep awake on)": "OmniMac (режим без сну ввімкнено)",
+    "Move to Trash": "Перемістити до Смітника",
+    "Show the icons": "Показати іконки",
+    "Where to show them": "Де їх показувати",
+    "Graphs": "Графіки",
+    "Per-core CPU, GPU, memory, disk and network for the last minute, plus which apps are eating them. Sampled only while this page or the notch tab is visible; closed, it costs nothing.": "Завантаження кожного ядра процесора, графічного процесора, пам'яті, диска й мережі за останню хвилину, а також застосунки, які їх використовують. Дані збираються, лише коли ця сторінка або вкладка вирізу видима. Коли вони закриті, навантаження відсутнє.",
+    "Cores": "Ядра",
+    "Disk": "Диск",
+    "solid line: read · dashed: write": "суцільна лінія: читання · пунктирна: запис",
+    "solid line: download · dashed: upload": "суцільна лінія: завантаження · пунктирна: відвантаження",
+    "The CPU has been maxed out": "Процесор тривалий час працює на максимумі",
+    "Memory pressure critical": "Критичний тиск на пам'ять",
+    "When your Mac starts compressing memory to fit everything.": "Коли Mac починає стискати дані в пам'яті, щоб умістити все необхідне.",
+    "When macOS starts throttling to cool down.": "Коли macOS починає обмежувати продуктивність для охолодження.",
+    "Low battery: plug in": "Низький заряд: під'єднайте живлення",
+    "The battery gets hot while charging": "Акумулятор нагрівається під час заряджання",
+    "Test the alerts": "Перевірити сповіщення",
+    "Send a test alert": "Надіслати тестове сповіщення",
+    "OmniMac test alert": "Тестове сповіщення OmniMac",
+    "This is how Performance alerts will reach you.": "Так виглядатимуть сповіщення розділу «Продуктивність».",
+    "Equalizer": "Еквалайзер"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -692,6 +728,46 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("Version ") && english.hasSuffix(" · free and open source") {
+        let version = english.replacingOccurrences(of: "Version ", with: "").replacingOccurrences(of: " · free and open source", with: "")
+        return "Версія \(version) · безкоштовний застосунок із відкритим кодом"
+    }
+    if english.hasPrefix("The app takes up ") {
+        return english.replacingOccurrences(of: "The app takes up ", with: "Застосунок займає ")
+    }
+    if english.hasPrefix("Couldn't change it: ") {
+        return english.replacingOccurrences(of: "Couldn't change it: ", with: "Не вдалося змінити: ")
+    }
+    if english.hasPrefix("Active · ") && english.hasSuffix(" left") {
+        return english.replacingOccurrences(of: "Active · ", with: "Активно · залишилося ").replacingOccurrences(of: " left", with: "")
+    }
+    if english.hasPrefix("Stop if the battery drops below") {
+        return "Зупинити, якщо заряд акумулятора впаде нижче…"
+    }
+    if english.hasPrefix("Move to Trash · ") {
+        return english.replacingOccurrences(of: "Move to Trash · ", with: "Перемістити до Смітника · ")
+    }
+    if english.hasPrefix("Move ") && english.contains(" items belonging to ") && english.hasSuffix(" to the Trash?") {
+        return english.replacingOccurrences(of: "Move ", with: "Перемістити ").replacingOccurrences(of: " items belonging to ", with: " елементів застосунку ").replacingOccurrences(of: " to the Trash?", with: " до Смітника?")
+    }
+    if english.hasPrefix("Nothing matches “") {
+        return english.replacingOccurrences(of: "Nothing matches “", with: "Нічого не знайдено за запитом «").replacingOccurrences(of: "”", with: "»")
+    }
+    if english.hasPrefix("Show the icons") { return "Показати іконки" }
+    if english.hasSuffix("s") && english.first?.isNumber == true && english.contains("s") {
+        return english.replacingOccurrences(of: "s", with: " с")
+    }
+    if english.hasPrefix("Version ") && english.contains(" · ") {
+        return english.replacingOccurrences(of: "Version ", with: "Версія ")
+    }
+    if english.hasPrefix("The ") && english.contains(" fixes in this version.") {
+        let count = english.replacingOccurrences(of: "The ", with: "").replacingOccurrences(of: " fixes in this version.", with: "")
+        return "У цій версії виправлено помилок: \(count)."
+    }
+    if english.hasPrefix("The ") && english.contains(" new things in this version.") {
+        let count = english.replacingOccurrences(of: "The ", with: "").replacingOccurrences(of: " new things in this version.", with: "")
+        return "У цій версії додано нових можливостей: \(count)."
+    }
     if english.hasSuffix(" s ago"), let value = english.split(separator: " ").first {
         return "\(value) с тому"
     }
