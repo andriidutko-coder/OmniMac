@@ -944,7 +944,11 @@ private let ukrainianTranslations: [String: String] = [
         return english.replacingOccurrences(of: "Session stopped: battery at ", with: "Сеанс зупинено: заряд акумулятора ").replacingOccurrences(of: "%. If your lid was closed, your Mac has gone to sleep. Connect the charger to continue.", with: "%. Якщо кришку було закрито, Mac перейшов у режим сну. Під'єднайте зарядний пристрій, щоб продовжити.")
     }
     if english.hasPrefix("Work · pomodoro ") { return english.replacingOccurrences(of: "Work · pomodoro ", with: "Робота · Pomodoro ") }
-    if english.hasPrefix("Pomodoro · ") { return english.replacingOccurrences(of: "Pomodoro · ", with: "Pomodoro · ") }
+    if english.hasPrefix("Pomodoro · ") {
+        return english.replacingOccurrences(of: "Pomodoro · ", with: "Pomodoro · ")
+            .replacingOccurrences(of: " min work, ", with: " хв роботи, ")
+            .replacingOccurrences(of: " break", with: " хв перерви")
+    }
     if english.hasPrefix("Pomodoro ") && english.contains(" complete · ") {
         return english.replacingOccurrences(of: " complete · ", with: " завершено · перерва ").replacingOccurrences(of: " min break", with: " хв")
     }
