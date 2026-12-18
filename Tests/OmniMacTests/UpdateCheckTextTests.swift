@@ -22,9 +22,17 @@ final class UpdateCheckTextTests: XCTestCase {
         XCTAssertFalse(text.contains("ago"), text)
     }
 
+    func testUkrainianSentenceCarriesAUkrainianDate() {
+        let text = UpdateCheckText.lastCheck(twoHoursAgo, now: now, spanish: false, ukrainian: true)
+        XCTAssertTrue(text.hasPrefix("Остання перевірка: "), text)
+        XCTAssertFalse(text.contains("ago"), text)
+        XCTAssertFalse(text.contains("hace"), text)
+    }
+
     func testNeverCheckedYet() {
         XCTAssertEqual(UpdateCheckText.lastCheck(nil, now: now, spanish: false), "Not checked yet")
         XCTAssertEqual(UpdateCheckText.lastCheck(nil, now: now, spanish: true), "Aún no se ha comprobado")
+        XCTAssertEqual(UpdateCheckText.lastCheck(nil, now: now, spanish: false, ukrainian: true), "Ще не перевірялося")
     }
 
     func testTheDateIsRelativeToTheGivenNow() {
