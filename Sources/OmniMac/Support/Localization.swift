@@ -716,7 +716,10 @@ private let ukrainianTranslations: [String: String] = [
     "Send a test alert": "Надіслати тестове сповіщення",
     "OmniMac test alert": "Тестове сповіщення OmniMac",
     "This is how Performance alerts will reach you.": "Так виглядатимуть сповіщення розділу «Продуктивність».",
-    "Equalizer": "Еквалайзер"
+    "Equalizer": "Еквалайзер",
+    "Dim below the minimum": "Зменшити яскравість нижче мінімуму",
+    "Back to normal brightness": "Повернути звичайну яскравість",
+    "↑↓ or ⌘1–9 select · ↩ paste · ⌥P pin · ⌥⌫ delete": "↑↓ або ⌘1–9 вибрати · ↩ вставити · ⌥P закріпити · ⌥⌫ видалити"
 ]
 
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
@@ -728,6 +731,79 @@ private let ukrainianTranslations: [String: String] = [
 
     // Preserve runtime values in the few frequently used interpolated labels.
     // Dynamic labels are translated by shape so their runtime values remain intact.
+    if english.hasPrefix("Active · ") && english.hasSuffix(" left") {
+        return english.replacingOccurrences(of: "Active · ", with: "Активно · залишилося ").replacingOccurrences(of: " left", with: "")
+    }
+    if english.hasPrefix("Output: ") { return english.replacingOccurrences(of: "Output: ", with: "Вихід: ") }
+    if english.hasPrefix("Input: ") { return english.replacingOccurrences(of: "Input: ", with: "Вхід: ") }
+    if english.hasPrefix("Nothing matches “") {
+        return english.replacingOccurrences(of: "Nothing matches “", with: "Нічого не знайдено за запитом «").replacingOccurrences(of: "”", with: "»")
+    }
+    if english.hasPrefix("The average covers the chip's ") {
+        return english.replacingOccurrences(of: "The average covers the chip's ", with: "Середнє значення охоплює ").replacingOccurrences(of: " sensors. Apple silicon doesn't publish per-core temperature: the diodes are numbered and which sits next to which isn't documented.", with: " датчиків чипа. Apple silicon не показує температуру кожного ядра: діоди пронумеровані, але їхнє розташування не документовано.")
+    }
+    if english.hasPrefix("See all ") && english.hasSuffix(" sensors") {
+        return english.replacingOccurrences(of: "See all ", with: "Переглянути всі ").replacingOccurrences(of: " sensors", with: " датчиків")
+    }
+    if english.hasPrefix("Warn if it goes above ") {
+        return english.replacingOccurrences(of: "Warn if it goes above ", with: "Сповіщати, якщо значення перевищує ").replacingOccurrences(of: "% for half a minute straight.", with: "% протягом 30 секунд поспіль.")
+    }
+    if english.hasPrefix("Below ") && english.hasSuffix(" GB free.") {
+        return english.replacingOccurrences(of: "Below ", with: "Менше ніж ").replacingOccurrences(of: " GB free.", with: " ГБ вільного місця.")
+    }
+    if english.hasPrefix("Below ") && english.hasSuffix("% and unplugged.") {
+        return english.replacingOccurrences(of: "Below ", with: "Менше ніж ").replacingOccurrences(of: "% and unplugged.", with: "% і без під'єднаного живлення.")
+    }
+    if english.hasPrefix("When it reaches ") && english.contains("% while plugged in.") {
+        return english.replacingOccurrences(of: "When it reaches ", with: "Коли заряд досягне ").replacingOccurrences(of: "% while plugged in. To stay below macOS's own limit, which starts at 80%.", with: "% під час заряджання. Це дає змогу не перевищувати системне обмеження macOS, яке починається з 80%.")
+    }
+    if english.hasPrefix("Above ") && english.contains(" °C while plugged in") {
+        return english.replacingOccurrences(of: "Above ", with: "Понад ").replacingOccurrences(of: " °C while plugged in, which is when it wears the most.", with: " °C під час заряджання, коли акумулятор зношується найбільше.")
+    }
+    if english.hasPrefix("Sends one now so you can see where and how they arrive.") {
+        return "Надсилає тестове сповіщення, щоб ви побачили, де й у якому вигляді вони з'являються. Якщо ввімкнено Фокусування (Не турбувати, Робота тощо), macOS залишить його в Центрі сповіщень без показу на екрані."
+    }
+    if english.hasPrefix("Checked every minute, and only the cheap things:") {
+        return "Перевіряється щохвилини лише те, що не потребує значних ресурсів: процесор, пам'ять, диск, температура й акумулятор. Температура акумулятора перевіряється лише під час заряджання раз на дві хвилини. Кожне сповіщення надсилається один раз і не повторюється, доки показники не повернуться до норми. Якщо всі сповіщення вимкнено, вимірювання не проводяться."
+    }
+    if english.hasPrefix("Condition: ") { return english.replacingOccurrences(of: "Condition: ", with: "Стан: ") }
+    if english.hasSuffix(" rated cycles") { return english.replacingOccurrences(of: " rated cycles", with: " циклів за паспортом") }
+    if english.hasSuffix(" cycles") { return english.replacingOccurrences(of: " cycles", with: " циклів") }
+    if english.hasSuffix(" W charger") { return english.replacingOccurrences(of: " W charger", with: " Вт зарядний пристрій") }
+    if english.hasSuffix(" efficiency · ") && english.contains(" performance") {
+        return english.replacingOccurrences(of: " efficiency · ", with: " енергоефективних · ").replacingOccurrences(of: " performance", with: " продуктивних")
+    }
+    if english.contains(" of ") && english.hasSuffix(" GB") && english.contains("%") == false {
+        return english.replacingOccurrences(of: " of ", with: " із ")
+    }
+    if english.hasPrefix("Pressure: ") { return english.replacingOccurrences(of: "Pressure: ", with: "Тиск на пам'ять: ") }
+    if english.hasPrefix("Thermal state: ") { return english.replacingOccurrences(of: "Thermal state: ", with: "Тепловий стан: ") }
+    if english.hasPrefix("Equalizer just for ") { return english.replacingOccurrences(of: "Equalizer just for ", with: "Еквалайзер лише для ") }
+    if english.hasPrefix("Version ") && english.contains(" · ") { return english.replacingOccurrences(of: "Version ", with: "Версія ") }
+    if english.hasSuffix(" items") && english.contains(" · ") {
+        return english.replacingOccurrences(of: " · ", with: " · ").replacingOccurrences(of: " items", with: " елементів")
+    }
+    if english.hasPrefix("Move to Trash · ") { return english.replacingOccurrences(of: "Move to Trash · ", with: "Перемістити до Смітника · ") }
+    if english.hasPrefix("Couldn't open ") { return english.replacingOccurrences(of: "Couldn't open ", with: "Не вдалося відкрити ") }
+    if english.hasPrefix("Battery at ") && english.contains("%: keep awake will stop at ") {
+        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "%: keep awake will stop at ", with: "%: режим без сну вимкнеться за рівня ").replacingOccurrences(of: "%", with: "%")
+    }
+    if english.hasPrefix("Battery at ") && english.contains("%. The session will stop at ") {
+        return english.replacingOccurrences(of: "Battery at ", with: "Заряд акумулятора ").replacingOccurrences(of: "%. The session will stop at ", with: "%. Сеанс завершиться за рівня ").replacingOccurrences(of: ", and if your lid is closed your Mac will go to sleep. Connect the charger to keep going.", with: ", а якщо кришку закрито, Mac перейде в режим сну. Під'єднайте зарядний пристрій, щоб продовжити.")
+    }
+    if english.hasPrefix("Session stopped: battery at ") {
+        return english.replacingOccurrences(of: "Session stopped: battery at ", with: "Сеанс зупинено: заряд акумулятора ").replacingOccurrences(of: "%. If your lid was closed, your Mac has gone to sleep. Connect the charger to continue.", with: "%. Якщо кришку було закрито, Mac перейшов у режим сну. Під'єднайте зарядний пристрій, щоб продовжити.")
+    }
+    if english.hasPrefix("Work · pomodoro ") { return english.replacingOccurrences(of: "Work · pomodoro ", with: "Робота · Pomodoro ") }
+    if english.hasPrefix("Pomodoro · ") { return english.replacingOccurrences(of: "Pomodoro · ", with: "Pomodoro · ") }
+    if english.hasPrefix("Pomodoro ") && english.contains(" complete · ") {
+        return english.replacingOccurrences(of: " complete · ", with: " завершено · перерва ").replacingOccurrences(of: " min break", with: " хв")
+    }
+    if english.hasPrefix("Pomodoro ") && english.hasSuffix(" starts.") { return english.replacingOccurrences(of: " starts.", with: " починається.") }
+    if english.hasPrefix("Break over · pomodoro ") { return english.replacingOccurrences(of: "Break over · pomodoro ", with: "Перерву завершено · Pomodoro ") }
+    if english.hasPrefix("The ") && english.contains(" min timer has finished.") {
+        return english.replacingOccurrences(of: "The ", with: "Таймер на ").replacingOccurrences(of: " min timer has finished.", with: " хв завершився.")
+    }
     if english.hasPrefix("Version ") && english.hasSuffix(" · free and open source") {
         let version = english.replacingOccurrences(of: "Version ", with: "").replacingOccurrences(of: " · free and open source", with: "")
         return "Версія \(version) · безкоштовний застосунок із відкритим кодом"
