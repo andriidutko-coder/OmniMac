@@ -57,7 +57,7 @@ struct ReleaseNotes: Equatable {
                 }
             } else if trimmed.hasPrefix("**"), version != nil {
                 let heading = trimmed.lowercased()
-                if heading.contains("arreglado") || heading.contains("fixed") || heading.contains("corregido") {
+                if heading.contains("arreglado") || heading.contains("fixed") || heading.contains("corregido") || heading.contains("виправлено") {
                     fixedFrom = items.count
                 }
             } else if trimmed.hasPrefix("- "), version != nil {
