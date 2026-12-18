@@ -31,7 +31,7 @@ final class WhatsNewWindowController: NSWindowController, NSWindowDelegate {
     static var currentNotes: ReleaseNotes? {
         // Cada idioma tiene su archivo. Si falta el inglés (una compilación vieja),
         // se cae al español antes que no enseñar nada.
-        let names = Localization.isSpanish ? ["CHANGELOG"] : ["CHANGELOG.en", "CHANGELOG"]
+        let names = Localization.isSpanish ? ["CHANGELOG"] : (Localization.isUkrainian ? ["CHANGELOG.uk", "CHANGELOG.en", "CHANGELOG"] : ["CHANGELOG.en", "CHANGELOG"])
         guard let url = names.lazy.compactMap({ Bundle.main.url(forResource: $0, withExtension: "md") }).first,
               let markdown = try? String(contentsOf: url, encoding: .utf8) else { return nil }
         return ReleaseNotes.notes(for: Brand.version, in: markdown)
