@@ -279,7 +279,29 @@ private let ukrainianTranslations: [String: String] = [
 /// Localized interface text. Existing Spanish and English strings remain unchanged.
 @inline(__always) func L(_ spanish: String, _ english: String) -> String {
     if Localization.isSpanish { return spanish }
-    if Localization.isUkrainian { return ukrainianTranslations[english] ?? english }
+    guard Localization.isUkrainian else { return english }
+
+    if let translated = ukrainianTranslations[english] { return translated }
+
+    // Preserve runtime values in the few frequently used interpolated labels.
+    if english.hasPrefix("Version "), english.hasSuffix(" · free and open source") {
+        let version = english
+            .replacingOccurrences(of: "Version ", with: "")
+            .replacingOccurrences(of: " · free and open source", with: "")
+        return "Версія \(version) · безкоштовний застосунок із відкритим кодом"
+    }
+    if english.hasPrefix("Active · "), english.hasSuffix(" left") {
+        let remaining = english
+            .replacingOccurrences(of: "Active · ", with: "")
+            .replacingOccurrences(of: " left", with: "")
+        return "Активно · залишилося \(remaining)"
+    }
+    if english.hasPrefix("Output: ") {
+        return "Вихід: " + english.replacingOccurrences(of: "Output: ", with: "")
+    }
+    if english.hasPrefix("Input: ") {
+        return "Вхід: " + english.replacingOccurrences(of: "Input: ", with: "")
+    }
     return english
 }
 
